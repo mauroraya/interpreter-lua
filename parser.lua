@@ -1,36 +1,23 @@
 local tokens
 local current = 1
 
-function parse(_tokens)
-    tokens = _tokens
-
-    local statements = {}
-
-    while current < #tokens
-    do
-        table.insert(statements, statement())
-    end
-
-    return statements
-end
-
-function eof()
+local function eof()
     return current > #tokens
 end
 
-function peek()
+local function peek()
     if not eof() then
         return tokens[current]
     end
 end
 
-function advance()
+local function advance()
     if current + 1 <= #tokens then
         current = current + 1
     end
 end
 
-function match(type)
+local function match(type)
     local token = peek()
 
     if token.type == type then
@@ -39,11 +26,15 @@ function match(type)
     end
 end
 
-function statement()
-    return assignment() or _print()
+local function identifier()
+    return match("identifier")
 end
 
-function assignment()
+local function number()
+    return match("number")
+end
+
+local function assignment()
     local lhs = identifier() or number()
 
     if lhs and match("equal") then
@@ -55,17 +46,26 @@ function assignment()
     end
 end
 
-function _print()
+local function _print()
     if match("print") then
         local token = identifier() or number()
         return { type = "print", key = token.literal }
     end
 end
 
-function identifier()
-    return match("identifier")
+local function statement()
+    return assignment() or _print()
 end
 
-function number()
-    return match("number")
+function parse(_tokens)
+    tokens = _tokens
+
+    local statements = {}
+
+    while current < #tokens
+    do
+        table.insert(statements, statement())
+    end
+
+    return statements
 end

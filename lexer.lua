@@ -2,6 +2,53 @@ local input
 local start = 1
 local current = 1
 
+local function peek()
+    return input:sub(current, current)
+end
+
+local function isdigit()
+    return tonumber(peek(), 10) ~= nil
+end
+
+local function number()
+    while isdigit() do current = current + 1 end
+
+    local slice = input:sub(start, current)
+    local number = tonumber(slice, 10)
+
+    start = current
+
+    return { type = "number", literal = number, lexeme = nil }
+end
+
+local function _print()
+    if current + #"print" - 1 < #input then
+        local slice = input:sub(start, current + #"print" - 1)
+
+        if slice == "print" then
+            current = current + #"print"
+            start = current
+
+            return { type = "print", literal = nil, lexeme = "print" }
+        end
+    end
+end
+
+local function equal()
+    if peek() == "=" then
+        current = current + 1
+        start = current
+        return { type = "equal", literal = nil, lexeme = "=" }
+    end
+end
+
+local function identifier()
+    while peek() ~= " " do current = current + 1 end
+    local slice = input:sub(start, current - 1)
+    start = current
+    return { type = "identifier", literal = slice, lexeme = nil }
+end
+
 function lex(_input)
     input = _input
 
@@ -19,51 +66,4 @@ function lex(_input)
     end
 
     return tokens
-end
-
-function peek()
-    return input:sub(current, current)
-end
-
-function isdigit()
-    return tonumber(peek(), 10) ~= nil
-end
-
-function number()
-    while isdigit() do current = current + 1 end
-
-    local slice = input:sub(start, current)
-    local number = tonumber(slice, 10)
-
-    start = current
-
-    return { type = "number", literal = number, lexeme = nil }
-end
-
-function _print()
-    if current + #"print" - 1 < #input then
-        local slice = input:sub(start, current + #"print" - 1)
-
-        if slice == "print" then
-            current = current + #"print"
-            start = current
-
-            return { type = "print", literal = nil, lexeme = "print" }
-        end
-    end
-end
-
-function equal()
-    if peek() == "=" then
-        current = current + 1
-        start = current
-        return { type = "equal", literal = nil, lexeme = "=" }
-    end
-end
-
-function identifier()
-    while peek() ~= " " do current = current + 1 end
-    local slice = input:sub(start, current - 1)
-    start = current
-    return { type = "identifier", literal = slice, lexeme = nil }
 end
