@@ -1,6 +1,7 @@
 require "lexer"
+require "parser"
 
-local input = "1 = 10 print 1"
+local input = "print 10"
 local tokens = lex(input)
 
 for i = 1, #tokens do
@@ -10,4 +11,10 @@ for i = 1, #tokens do
         tokens[i].literal,
         tokens[i].lexeme
     ))
+end
+
+local statements = parse(tokens)
+
+for i = 1, #statements do
+    print(string.format("{ type = %s }", statements[i].type))
 end
