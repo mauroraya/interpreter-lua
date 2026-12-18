@@ -43,7 +43,7 @@ local function equal()
 end
 
 local function identifier()
-    while peek() ~= " " do current = current + 1 end
+    while peek() ~= " " and current <= #input do current = current + 1 end
     local slice = input:sub(start, current - 1)
     start = current
     return { type = "identifier", literal = slice, lexeme = nil }
