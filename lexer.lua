@@ -7,7 +7,7 @@ function lex(_input)
 
     local tokens = {}
 
-    while current <= string.len(input)
+    while current <= #input
     do
         if peek() ~= " " then
             if   isdigit() then table.insert(tokens, number())
@@ -41,11 +41,11 @@ function number()
 end
 
 function _print()
-    if current + string.len("print") - 1 < string.len(input) then
-        local slice = input:sub(start, current + string.len("print") - 1)
+    if current + #"print" - 1 < #input then
+        local slice = input:sub(start, current + #"print" - 1)
 
         if slice == "print" then
-            current = current + string.len("print")
+            current = current + #"print"
             start = current
 
             return { type = "print", literal = nil, lexeme = "print" }
