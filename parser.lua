@@ -49,7 +49,7 @@ end
 local function _print()
     if match("print") then
         local token = identifier() or number()
-        return { type = "print", key = token.literal }
+        return { type = "print", value = token.literal }
     end
 end
 
